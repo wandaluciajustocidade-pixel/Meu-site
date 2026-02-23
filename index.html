@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Meu site</title>
+</head>
+<body>
+
+<h2>Digite algo:</h2>
+<input type="text" id="input">
+<button onclick="salvar()">Salvar</button>
+
+<script type="module">
+  // IMPORTAR FIREBASE
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // CONFIGURAÇÃO (VOCÊ VAI PEGAR ISSO NO FIREBASE)
+  const firebaseConfig = {
+    apiKey: "AIzaSyBjI7mP4eSb2E9cAmhOG-jKEhXg0GcRrsU",
+    authDomain: "test-site-b1c0a.firebaseapp.com",
+    projectId: "test-site-b1c0a",
+    storageBucket: "test-site-b1c0a.firebasestorage.app",
+    messagingSenderId: "611545307329",
+    appId: "1:611545307329:web:9d75b8e113ffc1614c1c40",
+    measurementId: "G-033G58B3JP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.salvar = async function () {
+    const valor = document.getElementById("input").value;
+
+    await addDoc(collection(db, "dados"), {
+      texto: valor
+    });
+
+    alert("Salvo!");
+  }
+</script>
+
+</body>
+</html>
